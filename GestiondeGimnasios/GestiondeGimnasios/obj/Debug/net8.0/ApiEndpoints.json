@@ -1,0 +1,459 @@
+[
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.EntrenadoresController",
+    "Method": "GetEntrenadores",
+    "RelativePath": "api/Entrenadores",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[GestiondeGimnasios.Models.Entrenadores, GestiondeGimnasios, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.EntrenadoresController",
+    "Method": "PostEntrenadores",
+    "RelativePath": "api/Entrenadores",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "entrenadores",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.EntrenadoresDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.Entrenadores",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.EntrenadoresController",
+    "Method": "GetEntrenadores",
+    "RelativePath": "api/Entrenadores/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.Entrenadores",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.EntrenadoresController",
+    "Method": "PutEntrenadores",
+    "RelativePath": "api/Entrenadores/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "entrenadores",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.EntrenadoresDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.EntrenadoresController",
+    "Method": "DeleteEntrenadores",
+    "RelativePath": "api/Entrenadores/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.InscripcionesSesionController",
+    "Method": "GetInscripcionesSesion",
+    "RelativePath": "api/InscripcionesSesion",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[GestiondeGimnasios.Models.InscripcionesSesion, GestiondeGimnasios, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.InscripcionesSesionController",
+    "Method": "PostInscripcionesSesion",
+    "RelativePath": "api/InscripcionesSesion",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "inscripcionesSesion",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.InscripcionesSesionDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.InscripcionesSesion",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.InscripcionesSesionController",
+    "Method": "GetInscripcionesSesion",
+    "RelativePath": "api/InscripcionesSesion/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.InscripcionesSesion",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.InscripcionesSesionController",
+    "Method": "PutInscripcionesSesion",
+    "RelativePath": "api/InscripcionesSesion/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "inscripcionesSesion",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.InscripcionesSesionDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.InscripcionesSesionController",
+    "Method": "DeleteInscripcionesSesion",
+    "RelativePath": "api/InscripcionesSesion/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.MiembrosController",
+    "Method": "GetMiembros",
+    "RelativePath": "api/Miembros",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[GestiondeGimnasios.Models.Miembro, GestiondeGimnasios, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.MiembrosController",
+    "Method": "PostMiembro",
+    "RelativePath": "api/Miembros",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "miembro",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.MiembrosDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.Miembro",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.MiembrosController",
+    "Method": "GetMiembro",
+    "RelativePath": "api/Miembros/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.Miembro",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.MiembrosController",
+    "Method": "PutMiembro",
+    "RelativePath": "api/Miembros/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "miembro",
+        "Type": "GestiondeGimnasios.Models.Miembro",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.MiembrosController",
+    "Method": "DeleteMiembro",
+    "RelativePath": "api/Miembros/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.SesionesEntrenamientosController",
+    "Method": "GetSesionesEntrenamiento",
+    "RelativePath": "api/SesionesEntrenamientos",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[GestiondeGimnasios.Models.SesionesEntrenamiento, GestiondeGimnasios, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.SesionesEntrenamientosController",
+    "Method": "PostSesionesEntrenamiento",
+    "RelativePath": "api/SesionesEntrenamientos",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sesionesEntrenamiento",
+        "Type": "GestiondeGimnasios.Models.Dto.Request.SesionesDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.SesionesEntrenamiento",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.SesionesEntrenamientosController",
+    "Method": "GetSesionesEntrenamiento",
+    "RelativePath": "api/SesionesEntrenamientos/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GestiondeGimnasios.Models.SesionesEntrenamiento",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.SesionesEntrenamientosController",
+    "Method": "PutSesionesEntrenamiento",
+    "RelativePath": "api/SesionesEntrenamientos/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "sesionesEntrenamiento",
+        "Type": "GestiondeGimnasios.Models.SesionesEntrenamiento",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.SesionesEntrenamientosController",
+    "Method": "DeleteSesionesEntrenamiento",
+    "RelativePath": "api/SesionesEntrenamientos/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "GestiondeGimnasios.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[GestiondeGimnasios.WeatherForecast, GestiondeGimnasios, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

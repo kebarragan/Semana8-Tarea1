@@ -1,0 +1,6 @@
+@GestiondeGimnasios_HostAddress = http://localhost:5010
+
+GET {{GestiondeGimnasios_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

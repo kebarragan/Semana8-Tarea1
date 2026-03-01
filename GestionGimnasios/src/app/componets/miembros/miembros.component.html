@@ -1,0 +1,177 @@
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h4 class="mb-0">Miembros</h4>
+      <small class="text-muted">Gestión de miembros del gimnasio</small>
+    </div>
+    <button class="btn btn-outline-secondary" type="button" (click)="cargar()" [disabled]="cargando">
+      <span *ngIf="!cargando">Refrescar</span>
+      <span *ngIf="cargando" class="spinner-border spinner-border-sm"></span>
+    </button>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="fw-semibold">
+          {{ modoEdicion ? 'Editar miembro' : 'Nuevo miembro' }}
+        </div>
+        <button class="btn btn-sm btn-light" type="button" (click)="limpiar()" [disabled]="cargando">
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="guardar()">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" formControlName="nombre" placeholder="Ej: Carlos"
+              [class.is-invalid]="f['nombre'].touched && f['nombre'].invalid" />
+            <div class="invalid-feedback" *ngIf="f['nombre'].touched && f['nombre'].invalid">
+              Nombre es obligatorio.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Apellido</label>
+            <input type="text" class="form-control" formControlName="apellido" placeholder="Ej: Mendoza"
+              [class.is-invalid]="f['apellido'].touched && f['apellido'].invalid" />
+            <div class="invalid-feedback" *ngIf="f['apellido'].touched && f['apellido'].invalid">
+              Apellido es obligatorio.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Fecha de nacimiento</label>
+            <input type="date" class="form-control" formControlName="fechaNacimiento"
+              [class.is-invalid]="f['fechaNacimiento'].touched && f['fechaNacimiento'].invalid" />
+            <div class="invalid-feedback" *ngIf="f['fechaNacimiento'].touched && f['fechaNacimiento'].invalid">
+              Fecha de nacimiento es obligatoria.
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Tipo de membresía</label>
+            <select class="form-select" formControlName="tipoMembresia"
+              [class.is-invalid]="f['tipoMembresia'].touched && f['tipoMembresia'].invalid">
+              <option value="">Seleccione</option>
+              <option value="Basica">Básica</option>
+              <option value="Premium">Premium</option>
+              <option value="VIP">VIP</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="f['tipoMembresia'].touched && f['tipoMembresia'].invalid">
+              Tipo de membresía es obligatorio.
+            </div>
+          </div>
+
+          <div class="col-12 d-flex gap-2 pt-2">
+            <button class="btn btn-primary" type="submit" [disabled]="cargando">
+              <span *ngIf="!cargando">{{ modoEdicion ? 'Guardar cambios' : 'Guardar' }}</span>
+              <span *ngIf="cargando" class="spinner-border spinner-border-sm"></span>
+            </button>
+
+            <button class="btn btn-outline-secondary" type="button" (click)="limpiar()" [disabled]="cargando">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-white">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md-6">
+          <div class="fw-semibold">Listado</div>
+          <small class="text-muted">Total: {{ miembrosFiltrados.length }}</small>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Buscar por nombre, apellido, membresía..."
+              [(ngModel)]="termino" (ngModelChange)="buscar()" name="terminoBusqueda" />
+            <button class="btn btn-outline-secondary" type="button" (click)="termino=''; buscar()">
+              Limpiar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 70px;">ID</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th style="width: 170px;">Nacimiento</th>
+            <th style="width: 160px;">Membresía</th>
+            <th class="text-end" style="width: 170px;">Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="!cargando && miembrosPaginados.length === 0">
+            <td colspan="6" class="text-center py-4 text-muted">Sin registros</td>
+          </tr>
+
+          <tr *ngFor="let m of miembrosPaginados">
+            <td class="text-muted">{{ m.id }}</td>
+            <td class="fw-semibold">{{ m.nombre }}</td>
+            <td>{{ m.apellido }}</td>
+            <td>{{ (m.fechaNacimiento || '').substring(0, 10) }}</td>
+            <td>
+              <span class="badge bg-secondary" *ngIf="m.tipoMembresia === 'Basica'">Básica</span>
+              <span class="badge bg-success" *ngIf="m.tipoMembresia === 'Premium'">Premium</span>
+              <span class="badge bg-warning text-dark" *ngIf="m.tipoMembresia === 'VIP'">VIP</span>
+              <span class="badge bg-info text-dark" *ngIf="m.tipoMembresia !== 'Basica' && m.tipoMembresia !== 'Premium' && m.tipoMembresia !== 'VIP'">
+                {{ m.tipoMembresia }}
+              </span>
+            </td>
+            <td class="text-end">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-primary" type="button" (click)="editarFila(m)" [disabled]="cargando">
+                  Editar
+                </button>
+                <button class="btn btn-outline-danger" type="button" (click)="eliminarFila(m)" [disabled]="cargando">
+                  Eliminar
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="cargando">
+            <td colspan="6" class="text-center py-4">
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Cargando...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card-footer bg-white d-flex align-items-center justify-content-between">
+      <small class="text-muted">
+        Página {{ pagina }} de {{ totalPaginas }}
+      </small>
+
+      <nav>
+        <ul class="pagination pagination-sm mb-0">
+          <li class="page-item" [class.disabled]="pagina === 1">
+            <button class="page-link" type="button" (click)="anterior()">Anterior</button>
+          </li>
+          <li class="page-item disabled d-none d-md-block">
+            <span class="page-link">{{ pagina }}</span>
+          </li>
+          <li class="page-item" [class.disabled]="pagina === totalPaginas">
+            <button class="page-link" type="button" (click)="siguiente()">Siguiente</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
